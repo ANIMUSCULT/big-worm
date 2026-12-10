@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,user-scalable=no">
+<title>BIG WORM — rough draft</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600&family=Grenze+Gotisch:wght@300;500&family=VT323&display=swap">
+<style>
+/* BIG WORM, rough draft (the folder is still called THE-WORM). The page around the game: the name, the noble / corrupt bar, the hint, the pause, mute and volume buttons, the ending card. The game itself is in worm.js; the creatures are in creatures.js. */
+:root{--display:'Cinzel','Trajan Pro','Times New Roman',serif;--osd:'VT323',ui-monospace,monospace;--bone:#f3e9ee;--dim:#cdb9c6}
+*{box-sizing:border-box}
+html,body{margin:0;height:100%;background:#12060a;overflow:hidden;color:var(--bone);-webkit-user-select:none;user-select:none;touch-action:none;font-family:var(--osd);-webkit-tap-highlight-color:transparent}
+#cv{position:fixed;inset:0;width:100%;height:100%;display:block}
+#film{position:fixed;left:0;top:0;width:2px;height:2px;opacity:0;pointer-events:none}   /* the film is drawn into the game by worm.js; this copy only keeps it playing */
+#brand{position:fixed;left:calc(14px + env(safe-area-inset-left));top:calc(12px + env(safe-area-inset-top));pointer-events:none;text-shadow:0 1px 6px #000}
+#brand b{font-family:var(--display);font-weight:600;font-size:15px;letter-spacing:.42em;display:block}
+#brand span{font-family:var(--display);font-size:10px;letter-spacing:.24em;color:var(--dim);display:block;margin-top:3px;white-space:nowrap}
+#form{font-family:'Grenze Gotisch',var(--display);font-weight:500;font-size:19px;letter-spacing:.03em;color:#fff;font-style:normal;vertical-align:-1px}
+#zone{position:fixed;right:calc(14px + env(safe-area-inset-right));top:calc(14px + env(safe-area-inset-top));font-family:var(--display);font-weight:600;font-size:11px;letter-spacing:.22em;color:var(--dim);pointer-events:none;text-shadow:0 1px 6px #000;text-align:right}
+#zone.new{animation:zone 2.4s ease-out}
+@keyframes zone{0%{color:#fff;letter-spacing:.5em;text-shadow:0 0 14px #fff}100%{}}
+#zipc{position:fixed;left:calc(10px + env(safe-area-inset-left));top:calc(60px + env(safe-area-inset-top));pointer-events:none}   /* the noble / corrupt bar: a zipper with a cat, an evil worm and a knife. Drawn by worm.js */
+#hint{position:fixed;left:50%;bottom:calc(30px + env(safe-area-inset-bottom));transform:translateX(-50%);max-width:min(88vw,460px);padding:9px 18px;border-radius:18px;background:rgba(10,4,12,.72);border:1px solid rgba(255,255,255,.22);font-size:20px;letter-spacing:.06em;text-align:center;pointer-events:none;opacity:0;transition:opacity .5s}
+#hint.on{opacity:1}
+#end{position:fixed;left:50%;top:50%;transform:translate(-50%,-50%);width:min(86vw,400px);padding:26px 22px 22px;border-radius:20px;text-align:center;background:rgba(10,4,12,.78);border:1px solid rgba(255,255,255,.3);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px)}
+#end.noble{background:rgba(255,250,236,.86);color:#3a2410;border-color:rgba(200,150,40,.6)}
+#end h2{font-family:var(--display);font-weight:600;font-size:19px;letter-spacing:.34em;margin:0 0 12px}
+#end p{font-family:'Grenze Gotisch',var(--display);font-weight:300;font-size:22px;line-height:1.2;margin:0 0 10px}
+#end small{display:block;font-size:17px;letter-spacing:.06em;opacity:.75;margin-bottom:16px}
+#end button{font-family:var(--display);font-weight:600;font-size:13px;letter-spacing:.2em;color:inherit;background:transparent;border:1px solid currentColor;border-radius:999px;padding:11px 22px;cursor:pointer}
+/* pause, mute and the volume brain: three round buttons under the bar, at the right. controls.js draws the brain and its portal (#volc); #volhit is the round patch a finger drags on. The sizes here match the numbers at the top of controls.js */
+#ctl{position:fixed;right:calc(10px + env(safe-area-inset-right));top:calc(126px + env(safe-area-inset-top));display:flex;gap:8px;z-index:6}
+#ctl button{box-sizing:border-box;width:42px;height:42px;border-radius:50%;padding:0;display:grid;place-items:center;color:var(--bone);background:rgba(10,4,12,.62);border:1px solid rgba(255,255,255,.3);cursor:pointer;touch-action:none;-webkit-appearance:none;appearance:none;transition:transform .12s;outline:none}
+#ctl button:active{transform:scale(.9)}
+#ctl svg{width:22px;height:22px;fill:currentColor;display:block}
+#ctl .i-play,#ctl .i-off,body.paused #ctl .i-pause,body.muted #ctl .i-on{display:none}
+body.paused #ctl .i-play,body.muted #ctl .i-off{display:inline}
+#ctl #bvol{border-color:rgba(255,170,225,.55);background:rgba(30,8,38,.72)}
+#brainc{width:40px;height:40px;display:block}
+#volc{position:fixed;right:env(safe-area-inset-right);top:calc(116px + env(safe-area-inset-top));width:240px;height:290px;pointer-events:none;z-index:5}
+#volhit{position:fixed;right:calc(12px + env(safe-area-inset-right));top:calc(182px + env(safe-area-inset-top));width:200px;height:200px;border-radius:50%;pointer-events:none;touch-action:none;z-index:7}
+#pausecard{position:fixed;inset:0;display:none;flex-direction:column;align-items:center;justify-content:center;gap:10px;background:rgba(8,3,10,.5);pointer-events:none;z-index:4;text-shadow:0 1px 8px #000}
+body.paused #pausecard{display:flex}
+#pausecard b{font-family:var(--display);font-weight:600;font-size:22px;letter-spacing:.5em;margin-right:-.5em}
+#pausecard span{font-size:20px;letter-spacing:.06em;color:var(--dim)}
+[hidden]{display:none!important}
+</style>
+</head>
+<body>
+<video id="film" src="media/gut-film.mp4" muted loop autoplay playsinline preload="auto"></video>
+<canvas id="cv"></canvas>
+<div id="brand"><b>BIG WORM</b><span>ROUGH DRAFT · <i id="form">baby worm</i></span></div>
+<div id="zone">THE INTESTINES</div>
+<canvas id="zipc"></canvas>
+<div id="hint"></div>
+<canvas id="volc"></canvas>
+<div id="ctl">
+<button id="bpause" aria-label="Pause"><svg viewBox="0 0 24 24"><g class="i-pause"><rect x="6.2" y="5" width="4.2" height="14" rx="1.3"/><rect x="13.6" y="5" width="4.2" height="14" rx="1.3"/></g><path class="i-play" d="M8.2 5.3l11 6.7-11 6.7z" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></svg></button>
+<button id="bmute" aria-label="Mute"><svg viewBox="0 0 24 24"><path d="M3.6 9.4h3.3L11.8 5.5v13l-4.9-3.9H3.6z" stroke="currentColor" stroke-width="1.2" stroke-linejoin="round"/><g class="i-on" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M14.8 9.2a4 4 0 0 1 0 5.6"/><path d="M17.4 6.6a7.6 7.6 0 0 1 0 10.8"/></g><g class="i-off" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M15.4 9.4l5.2 5.2M20.6 9.4l-5.2 5.2"/></g></svg></button>
+<button id="bvol" aria-label="Volume" aria-expanded="false"><canvas id="brainc"></canvas></button>
+</div>
+<div id="volhit"></div>
+<div id="pausecard"><b>PAUSED</b><span>tap to go on</span></div>
+<div id="end" hidden><h2 id="endh"></h2><p id="endp"></p><small id="ends"></small><button id="endb"></button></div>
+<script src="media/song-env.js"></script>
+<script src="creatures.js"></script>
+<script src="worm.js"></script>
+<script src="scenery.js"></script>
+<script src="controls.js"></script>
+</body>
+</html>
