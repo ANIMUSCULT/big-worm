@@ -43,6 +43,9 @@ body.paused #ctl .i-play,body.muted #ctl .i-off{display:inline}
 body.paused #pausecard{display:flex}
 #pausecard b{font-family:var(--display);font-weight:600;font-size:22px;letter-spacing:.5em;margin-right:-.5em}
 #pausecard span{font-size:20px;letter-spacing:.06em;color:var(--dim)}
+/* START OVER: on the sleeping screen when the game remembers a worm, and on the pause screen. It sits above the hint. worm.js shows and hides it */
+#again{position:fixed;left:50%;bottom:calc(92px + env(safe-area-inset-bottom));transform:translateX(-50%);font-family:var(--display);font-weight:600;font-size:11px;letter-spacing:.22em;color:var(--dim);background:rgba(10,4,12,.62);border:1px solid rgba(255,255,255,.3);border-radius:999px;padding:10px 18px 10px 20px;white-space:nowrap;cursor:pointer;touch-action:none;-webkit-appearance:none;appearance:none;outline:none;z-index:6}
+#again:active{transform:translateX(-50%) scale(.94)}
 [hidden]{display:none!important}
 </style>
 </head>
@@ -61,6 +64,7 @@ body.paused #pausecard{display:flex}
 </div>
 <div id="volhit"></div>
 <div id="pausecard"><b>PAUSED</b><span>tap to go on</span></div>
+<button id="again" hidden>START OVER</button>
 <div id="end" hidden><h2 id="endh"></h2><p id="endp"></p><small id="ends"></small><button id="endb"></button></div>
 <script src="media/song-env.js"></script>
 <script src="creatures.js"></script>
