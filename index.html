@@ -21,9 +21,21 @@ html,body{margin:0;height:100%;background:#12060a;overflow:hidden;color:var(--bo
 @keyframes zone{0%{color:#fff;letter-spacing:.5em;text-shadow:0 0 14px #fff}100%{}}
 #zipc{position:fixed;left:calc(10px + env(safe-area-inset-left));top:calc(60px + env(safe-area-inset-top));pointer-events:none;transition:opacity 1.2s}
 body.dream #zipc{opacity:0}   /* in the dream there is no noble and no corrupt: the bar goes away until the worm wakes (dream.js) */
+/* the patch over the bar that a finger drags the knife on (worm.js, zipDown). Only as tall as the bar itself, so it takes nothing from the game or from the buttons under it; worm.js sets its width with the bar's */
+#ziphit{position:fixed;left:calc(10px + env(safe-area-inset-left));top:calc(75px + env(safe-area-inset-top));width:min(calc(100vw - 16px),460px);height:46px;touch-action:none;z-index:4;cursor:grab;-webkit-tap-highlight-color:transparent}
+#ziphit:active{cursor:grabbing}
+body.dream #ziphit{pointer-events:none}
 body.dream #hint{bottom:auto;top:calc(190px + env(safe-area-inset-top))}   /* and the words sit high, clear of the dragon's head */   /* the noble / corrupt bar: a zipper with a cat, an evil worm and a knife. Drawn by worm.js */
 #hint{position:fixed;left:50%;bottom:calc(30px + env(safe-area-inset-bottom));transform:translateX(-50%);max-width:min(88vw,460px);padding:9px 18px;border-radius:18px;background:rgba(10,4,12,.72);border:1px solid rgba(255,255,255,.22);font-size:20px;letter-spacing:.06em;text-align:center;pointer-events:none;opacity:0;transition:opacity .5s}
 #hint.on{opacity:1}
+/* the first meeting with a Bestie: the action holds, the view goes in close on it, and this box says who it is (worm.js, meetStart). Touches go through it to the game */
+#meet{position:fixed;left:50%;bottom:calc(34px + env(safe-area-inset-bottom));width:min(88vw,420px);padding:15px 18px 11px;border-radius:20px;text-align:center;background:rgba(10,4,12,.82);border:1px solid rgba(255,170,210,.55);box-shadow:0 0 26px rgba(255,120,180,.25);pointer-events:none;z-index:3;opacity:0;transform:translateX(-50%) translateY(16px) scale(.92);transition:opacity .3s,transform .4s cubic-bezier(.2,1.5,.4,1)}
+#meet.on{opacity:1;transform:translateX(-50%)}
+#meet b{display:block;font-family:var(--display);font-weight:600;font-size:21px;letter-spacing:.3em;margin-right:-.3em;color:#ffd3e6}
+#meet p{font-family:'Grenze Gotisch',var(--display);font-weight:300;font-size:23px;line-height:1.15;margin:8px 0 6px}
+#meet em{display:block;font-style:normal;font-size:19px;letter-spacing:.05em;color:var(--dim)}
+#meet em:empty{display:none}
+#meet span{display:block;margin-top:9px;font-size:16px;letter-spacing:.08em;color:var(--dim);opacity:.7}
 #end{position:fixed;left:50%;top:50%;transform:translate(-50%,-50%);width:min(86vw,400px);padding:26px 22px 22px;border-radius:20px;text-align:center;background:rgba(10,4,12,.78);border:1px solid rgba(255,255,255,.3);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px)}
 #end.noble{background:rgba(255,250,236,.86);color:#3a2410;border-color:rgba(200,150,40,.6)}
 #end h2{font-family:var(--display);font-weight:600;font-size:19px;letter-spacing:.34em;margin:0 0 12px}
@@ -63,7 +75,9 @@ body.paused #pausecard{display:flex}
 <div id="zone">LEVEL 1
 THE INTESTINES</div>
 <canvas id="zipc"></canvas>
+<div id="ziphit"></div>
 <div id="hint"></div>
+<div id="meet"><b id="meetn"></b><p id="meetq"></p><em id="meetg"></em><span>tap to go on</span></div>
 <canvas id="volc"></canvas>
 <div id="ctl">
 <button id="bfilm" aria-label="Try the next background film" hidden><svg viewBox="0 0 24 24"><rect x="3.4" y="5" width="17.2" height="14" rx="2.2" fill="none" stroke="currentColor" stroke-width="1.4"/><path d="M7.4 5v14M16.6 5v14M3.4 9.6h4M3.4 14.4h4M16.6 9.6h4M16.6 14.4h4" fill="none" stroke="currentColor" stroke-width="1.2"/><path d="M10.4 9.3v5.4l4.2-2.7z"/></svg></button>
@@ -93,7 +107,6 @@ THE INTESTINES</div>
 <script src="media/if-i-cant-have-it-env.js"></script>
 <script src="media/wiggle-squishy-game-1-env.js"></script>
 <script src="media/enemy-slowed-remix-env.js"></script>
-<script src="media/six-seven-env.js"></script>
 <script src="media/one-coin-many-sides-env.js"></script>
 <script src="media/the-static-between-us-miss-universe-remix-env.js"></script>
 <script src="creatures.js"></script>
