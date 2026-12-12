@@ -3,6 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,user-scalable=no">
+<script>/* BIG WORM © 2026 ANIMUSCULT. All rights reserved. No part of this page may be copied, reused or redistributed without written permission. */
+!function(){const e=location.search,t=/[?&]phone(?![\w-])/.test(e)?"phone":/[?&]computer(?![\w-])/.test(e)?"computer":"";window.VERSION=t||(window.matchMedia&&matchMedia("(pointer:coarse)").matches?"phone":"computer"),document.documentElement.classList.add(window.VERSION)}();</script>
 <title>BIG WORM — rough draft</title>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600&family=Grenze+Gotisch:wght@300;500&family=VT323&display=swap">
 <style>
@@ -14,11 +16,15 @@ html,body{margin:0;height:100%;background:#12060a;overflow:hidden;color:var(--bo
 #film{position:fixed;left:0;top:0;width:2px;height:2px;opacity:0;pointer-events:none}   /* the film is drawn into the game by worm.js; this copy only keeps it playing */
 #brand{position:fixed;left:calc(14px + env(safe-area-inset-left));top:calc(12px + env(safe-area-inset-top));pointer-events:none;text-shadow:0 1px 6px #000}
 #brand b{font-family:var(--display);font-weight:600;font-size:15px;letter-spacing:.42em;display:block}
-#brand span{font-family:var(--display);font-size:10px;letter-spacing:.24em;color:var(--dim);display:block;margin-top:3px;white-space:nowrap}
+#brand>span{font-family:var(--display);font-size:10px;letter-spacing:.24em;color:var(--dim);display:block;margin-top:3px;white-space:nowrap}
 #form{font-family:'Grenze Gotisch',var(--display);font-weight:500;font-size:19px;letter-spacing:.03em;color:#fff;font-style:normal;vertical-align:-1px}
 #zone{position:fixed;right:calc(14px + env(safe-area-inset-right));top:calc(14px + env(safe-area-inset-top));font-family:var(--display);font-weight:600;font-size:11px;letter-spacing:.22em;color:var(--dim);pointer-events:none;text-shadow:0 1px 6px #000;text-align:right;white-space:pre-line;line-height:1.35}
 #zone.new{animation:zone 2.4s ease-out}
-@keyframes zone{0%{color:#fff;letter-spacing:.5em;text-shadow:0 0 14px #fff}100%{}}
+@keyframes zone{0%{color:#fff;letter-spacing:var(--zspread,.5em);text-shadow:0 0 14px #fff}100%{}}     /* the place's letters spread as it flashes in: half a letter apart where there is room, less where the words on the left are near (--zspread, controls.js) */
+/* the top row on a narrow phone (controls.js, fitTop). What the worm is (left) and where it is (right) share it, and a long pair would run into each other. Then first the place is set
+   a little smaller (top-fit1), and if that is not enough "ROUGH DRAFT ·" steps aside (top-fit2). Where there is room neither is on and the top looks as it always did */
+body.top-fit1 #zone{font-size:10px;letter-spacing:.14em}
+body.top-fit2 #rd{display:none}
 #zipc{position:fixed;left:calc(10px + env(safe-area-inset-left));top:calc(60px + env(safe-area-inset-top));pointer-events:none;transition:opacity 1.2s}
 body.dream #zipc{opacity:0}   /* in the dream there is no noble and no corrupt: the bar goes away until the worm wakes (dream.js) */
 /* the patch over the bar that a finger drags the knife on (worm.js, zipDown). Only as tall as the bar itself, so it takes nothing from the game or from the buttons under it; worm.js sets its width with the bar's */
@@ -36,12 +42,20 @@ body.dream #hint{bottom:auto;top:calc(190px + env(safe-area-inset-top))}   /* an
 #meet em{display:block;font-style:normal;font-size:19px;letter-spacing:.05em;color:var(--dim)}
 #meet em:empty{display:none}
 #meet span{display:block;margin-top:9px;font-size:16px;letter-spacing:.08em;color:var(--dim);opacity:.7}
-#end{position:fixed;left:50%;top:50%;transform:translate(-50%,-50%);width:min(86vw,400px);padding:26px 22px 22px;border-radius:20px;text-align:center;background:rgba(10,4,12,.78);border:1px solid rgba(255,255,255,.3);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px)}
+/* the ending card sits in the middle of the screen, but never higher than the round buttons (on a short phone it would cover them): its middle is at least 330px down.
+   On a screen too short for that (a phone on its side, a short window) it comes back up, so its button is never below the edge: its middle stays 160px above the bottom, and never above the middle */
+#end{position:fixed;left:50%;top:max(50%,min(calc(330px + env(safe-area-inset-top)),calc(100% - 160px)));transform:translate(-50%,-50%);width:min(86vw,400px);padding:26px 22px 22px;border-radius:20px;text-align:center;background:rgba(10,4,12,.78);border:1px solid rgba(255,255,255,.3);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px)}
 #end.noble{background:rgba(255,250,236,.86);color:#3a2410;border-color:rgba(200,150,40,.6)}
 #end h2{font-family:var(--display);font-weight:600;font-size:19px;letter-spacing:.34em;margin:0 0 12px}
 #end p{font-family:'Grenze Gotisch',var(--display);font-weight:300;font-size:22px;line-height:1.2;margin:0 0 10px}
 #end small{display:block;font-size:17px;letter-spacing:.06em;opacity:.75;margin-bottom:16px}
 #end button{font-family:var(--display);font-weight:600;font-size:13px;letter-spacing:.2em;color:inherit;background:transparent;border:1px solid currentColor;border-radius:999px;padding:11px 22px;cursor:pointer}
+/* the ending (worm.js puts body.ending on at the finish line): the card stands alone. The bar, the name and the place fade away as the screen goes white or black (white words
+   were lost on the noble ending's cream), the knife can no longer be taken, and the pause button goes, because an ending is not paused. The characters, mute and volume stay: the song can play on */
+#brand,#zone{transition:opacity 1.2s}
+body.ending #zipc,body.ending #brand,body.ending #zone{opacity:0}
+body.ending #ziphit{pointer-events:none}
+body.ending #bpause{display:none}
 /* the characters, pause, mute and the volume brain: four round buttons under the bar, at the right. controls.js draws the brain and its portal (#volc); #volhit is the round patch a finger drags on. The sizes here match the numbers at the top of controls.js */
 #ctl{position:fixed;right:calc(10px + env(safe-area-inset-right));top:calc(126px + env(safe-area-inset-top));display:flex;gap:8px;z-index:6}
 #ctl button{box-sizing:border-box;width:42px;height:42px;border-radius:50%;padding:0;display:grid;place-items:center;color:var(--bone);background:rgba(10,4,12,.62);border:1px solid rgba(255,255,255,.3);cursor:pointer;touch-action:none;-webkit-appearance:none;appearance:none;transition:transform .12s;outline:none}
@@ -57,9 +71,13 @@ body.paused #ctl .i-play,body.muted #ctl .i-off{display:inline}
 body.paused #pausecard{display:flex}
 #pausecard b{font-family:var(--display);font-weight:600;font-size:22px;letter-spacing:.5em;margin-right:-.5em}
 #pausecard span{font-size:20px;letter-spacing:.06em;color:var(--dim)}
-/* START OVER: on the sleeping screen when the game remembers a worm, and on the pause screen. It sits above the hint. worm.js shows and hides it */
-#again{position:fixed;left:50%;bottom:calc(92px + env(safe-area-inset-bottom));transform:translateX(-50%);font-family:var(--display);font-weight:600;font-size:11px;letter-spacing:.22em;color:var(--dim);background:rgba(10,4,12,.62);border:1px solid rgba(255,255,255,.3);border-radius:999px;padding:10px 18px 10px 20px;white-space:nowrap;cursor:pointer;touch-action:none;-webkit-appearance:none;appearance:none;outline:none;z-index:6}
+/* START OVER: on the sleeping screen when the game remembers a worm, and on the pause screen. worm.js shows and hides it. On the sleeping screen it sits above the words at the bottom;
+   on the pause screen it moves up under "tap to go on", so the words at the bottom (any length) and a Bestie's box never land on it. z-index 4, the pause veil's own: it sits on the veil (it comes after it on the page) and under the open volume portal */
+#again{position:fixed;left:50%;bottom:calc(92px + env(safe-area-inset-bottom));transform:translateX(-50%);font-family:var(--display);font-weight:600;font-size:11px;letter-spacing:.22em;color:var(--dim);background:rgba(10,4,12,.62);border:1px solid rgba(255,255,255,.3);border-radius:999px;padding:10px 18px 10px 20px;white-space:nowrap;cursor:pointer;touch-action:none;-webkit-appearance:none;appearance:none;outline:none;z-index:4}
 #again:active{transform:translateX(-50%) scale(.94)}
+body.paused #again{bottom:auto;top:calc(50% + 52px)}
+/* paused in the middle of a first meeting: the Bestie's box steps out of the way until the game goes on, so there is one "tap to go on", not two */
+body.paused #meet.on{opacity:0;transition:none}
 /* the characters: the cat-face button opens the character sheet (sheet.html) over the whole game, which is paused while it is open. The round × shuts it. controls.js does the opening and shutting */
 #cast{position:fixed;inset:0;z-index:20;background:#0c0509}
 #castf{position:absolute;inset:0;width:100%;height:100%;border:0;background:#0c0509}
@@ -67,17 +85,18 @@ body.paused #pausecard{display:flex}
 #castx svg{width:20px;height:20px;display:block}
 [hidden]{display:none!important}
 </style>
+<link rel="stylesheet" href="phone.css">
 </head>
 <body>
 <video id="film" src="media/gut-film.mp4" muted loop autoplay playsinline preload="auto"></video>
 <canvas id="cv"></canvas>
-<div id="brand"><b>BIG WORM</b><span>ROUGH DRAFT · <i id="form">baby worm</i></span></div>
+<div id="brand"><b>BIG WORM</b><span><span id="rd">ROUGH DRAFT · </span><i id="form">baby worm</i></span></div>
 <div id="zone">LEVEL 1
 THE INTESTINES</div>
 <canvas id="zipc"></canvas>
 <div id="ziphit"></div>
 <div id="hint"></div>
-<div id="meet"><b id="meetn"></b><p id="meetq"></p><em id="meetg"></em><span>tap to go on</span></div>
+<div id="meet"><b id="meetn"></b><p id="meetq"></p><em id="meetg"></em><span data-words>click to go on</span></div>
 <canvas id="volc"></canvas>
 <div id="ctl">
 <button id="bfilm" aria-label="Try the next background film" hidden><svg viewBox="0 0 24 24"><rect x="3.4" y="5" width="17.2" height="14" rx="2.2" fill="none" stroke="currentColor" stroke-width="1.4"/><path d="M7.4 5v14M16.6 5v14M3.4 9.6h4M3.4 14.4h4M16.6 9.6h4M16.6 14.4h4" fill="none" stroke="currentColor" stroke-width="1.2"/><path d="M10.4 9.3v5.4l4.2-2.7z"/></svg></button>
@@ -87,7 +106,7 @@ THE INTESTINES</div>
 <button id="bvol" aria-label="Volume" aria-expanded="false"><canvas id="brainc"></canvas></button>
 </div>
 <div id="volhit"></div>
-<div id="pausecard"><b>PAUSED</b><span>tap to go on</span></div>
+<div id="pausecard"><b>PAUSED</b><span data-words>click to go on</span></div>
 <button id="again" hidden>START OVER</button>
 <div id="cast" hidden><iframe id="castf" title="The characters"></iframe><button id="castx" aria-label="Back to the game"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>
 <div id="end" hidden><h2 id="endh"></h2><p id="endp"></p><small id="ends"></small><button id="endb"></button></div>
@@ -108,10 +127,15 @@ THE INTESTINES</div>
 <script src="media/enemy-slowed-remix-env.js"></script>
 <script src="media/one-coin-many-sides-env.js"></script>
 <script src="media/the-static-between-us-miss-universe-remix-env.js"></script>
+<script src="media/get-money-env.js"></script>
+<script src="phone.js"></script>
 <script src="creatures.js"></script>
 <script src="films.js"></script>
 <script src="stomach.js"></script>
 <script src="dream.js"></script>
+<script src="egg.js"></script>
+<script src="secrets.js"></script>
+<script src="noises.js"></script>
 <script src="worm.js"></script>
 <script src="scenery.js"></script>
 <script src="controls.js"></script>

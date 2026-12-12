@@ -1,0 +1,5 @@
+/* phone.css: how the phone version looks (11 Dec 2026; MAP.md, "Phone and computer").
+   The phone chat owns it. The main chats build the computer version and leave this file alone.
+   Every rule here starts with html.phone, so nothing in this file can touch the computer version.
+   Empty for now: the look in index.html is still today's phone look, for both versions.
+   When the computer layout is designed, today's phone sizes move in here in the same step, so phones keep looking as they do. */
