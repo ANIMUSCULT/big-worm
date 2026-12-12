@@ -1,0 +1,41 @@
+/* computer.css: how the computer version looks in a big window (12 Dec 2026; MAP.md, "Phone and computer"). The main chats' file; phone.css is the phone's.
+   Every rule here starts with html.computer.big. computer.js puts "big" on the page only on the computer version, in a window at least BIGW wide and BIGH tall,
+   so nothing in this file can touch a phone or a smaller window: they keep the menu in index.html.
+   The bigger menu is today's menu in today's places, made for a big screen (the try Eva looked at on 11 Dec 2026): the name, the noble / corrupt bar, the place words and
+   the round buttons are bigger, each button has its name and key under it in small dim letters, and the buttons are coloured. */
+
+/* the name and the bar: shown bigger as they are (the bar is still drawn by worm.js at its own size; zipAt there reads the size it is shown at, so the knife still lands under the mouse) */
+html.computer.big #brand{transform:scale(1.5);transform-origin:0 0;left:calc(24px + env(safe-area-inset-left));top:calc(20px + env(safe-area-inset-top))}
+html.computer.big #zipc{transform:translate(var(--shx,0px),var(--shy,0px)) scale(1.4);transform-origin:0 0;left:calc(14px + env(safe-area-inset-left));top:calc(98px + env(safe-area-inset-top))}
+/* the patch the knife is dragged on, grown the same way and laid over the bar's drawn band (15 to 61 of the bar's own height: 98 + 15 x 1.4 = 119). worm.js sets its width, so it is scaled, not sized */
+html.computer.big #ziphit{transform:scale(1.4);transform-origin:0 0;left:calc(14px + env(safe-area-inset-left));top:calc(119px + env(safe-area-inset-top))}
+/* the place words */
+html.computer.big #zone{font-size:18px;letter-spacing:.22em;line-height:1.5;top:calc(24px + env(safe-area-inset-top));right:calc(26px + env(safe-area-inset-right))}
+
+/* the round buttons: bigger and further apart, each with its name and key under it (none under the film button or the brain). The names let clicks through to the game */
+html.computer.big #ctl{top:calc(96px + env(safe-area-inset-top));right:calc(26px + env(safe-area-inset-right));gap:26px}
+html.computer.big #ctl button{width:58px;height:58px;position:relative;overflow:visible;border:2px solid rgba(255,255,255,.6);box-shadow:0 3px 14px rgba(0,0,0,.5),inset 0 2px 7px rgba(255,255,255,.45)}
+html.computer.big #ctl svg{width:28px;height:28px}
+html.computer.big #ctl button::after{position:absolute;top:calc(100% + 8px);left:50%;transform:translateX(-50%);white-space:pre;pointer-events:none;font-family:var(--display);font-size:11px;letter-spacing:.14em;color:var(--dim);text-shadow:0 1px 5px #000}
+html.computer.big #bcast::after{content:'CAST  C'}
+html.computer.big #bpause::after{content:'PAUSE  P'}
+html.computer.big #bmute::after{content:'SOUND  M'}
+
+/* coloured buttons (Eva: "change all the buttons to colored"): violet for the film button, orange for the characters, gold for pause, teal for sound, pink for the brain */
+html.computer.big #bfilm{background:radial-gradient(circle at 40% 32%,#c9a6ff,#8b5cf6 62%,#5b2bb5)}
+html.computer.big #bcast{background:radial-gradient(circle at 40% 32%,#ffe6c4,#ffa257 62%,#d4602a)}
+html.computer.big #bpause{background:radial-gradient(circle at 40% 32%,#fff6c2,#f6c843 62%,#c4880f);color:#3a1d08}
+html.computer.big #bmute{background:radial-gradient(circle at 40% 32%,#d2fff4,#3fd3b6 62%,#138d7b);color:#073029}
+html.computer.big #ctl #bvol{background:radial-gradient(circle at 40% 32%,#ffd6f4,#e862c4 62%,#9a2387);border-color:rgba(255,255,255,.6)}
+
+/* the brain fills its bigger button (controls.js draws it at the size it is shown), and its portal still grows out of it: the sheet the portal is drawn on (#volc) is moved so that
+   its starting point (31 in from the sheet's top right, BX and BY in controls.js) sits on the brain's middle, and the panels' patch (#volhit) on the portal's middle.
+   The brain button's middle is 55 in from the right and 125 down (26 + 58/2, 96 + 58/2), so the sheet is 24 in and 94 down, and the patch 36 in and 160 down */
+html.computer.big #brainc{width:54px;height:54px}
+html.computer.big #volc{right:calc(24px + env(safe-area-inset-right));top:calc(94px + env(safe-area-inset-top))}
+html.computer.big #volhit{right:calc(36px + env(safe-area-inset-right));top:calc(160px + env(safe-area-inset-top))}
+
+/* the characters button comes alive (computer.js, "THE CHARACTERS BUTTON"): a cast member is drawn in the button instead of the cat-face icon, and grenades and knives fly over a full-screen sky (#throwc) that lets every click through */
+html.computer.big #bcast svg{display:none!important}
+html.computer.big #castc{position:absolute;inset:0;width:100%;height:100%;border-radius:50%;pointer-events:none}
+html.computer.big #throwc{display:block;position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:5}
