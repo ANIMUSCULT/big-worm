@@ -1,5 +1,17 @@
 /* phone.css: how the phone version looks (11 Dec 2026; MAP.md, "Phone and computer").
    The phone chat owns it. The main chats build the computer version and leave this file alone.
    Every rule here starts with html.phone, so nothing in this file can touch the computer version.
-   Empty for now: the look in index.html is still today's phone look, for both versions.
+   Otherwise the look in index.html is still the phone look, for both versions.
    When the computer layout is designed, today's phone sizes move in here in the same step, so phones keep looking as they do. */
+
+/* THE TOP OF THE PHONE (Eva, 13 Dec 2026, in the BIG WORM chat, playing on her phone: "take the whole row of buttons that have the brain, sound, pause and characters
+   and move it up above the knife fight where it says level one, the intestines ... so that its like LEVEL I THE INTESTINES and then the buttons right under"):
+   the place's name at the top right, the four round buttons right under it (just clear of the worm's name on the left), and the noble / corrupt bar below them.
+   index.html has the bar at 60px and the buttons at 126px; here they swap. The brain's portal (#volc) and the patch a finger drags on (#volhit) move with the buttons
+   (10px above them, and 66px below that: the numbers at the top of controls.js), and the bar's touch patch (#ziphit) with the bar (15px below its top).
+   The climb's hearts and opals (climb.js, hud) step down under the buttons on a phone. */
+html.phone #ctl{top:calc(70px + env(safe-area-inset-top))}
+html.phone #volc{top:calc(60px + env(safe-area-inset-top))}
+html.phone #volhit{top:calc(126px + env(safe-area-inset-top))}
+html.phone #zipc{top:calc(116px + env(safe-area-inset-top))}
+html.phone #ziphit{top:calc(131px + env(safe-area-inset-top))}
