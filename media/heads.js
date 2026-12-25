@@ -1,2 +1,2 @@
 /* BIG WORM © 2026 ANIMUSCULT. All rights reserved. No part of this page may be copied, reused or redistributed without written permission. */
-window.SONG_HEADS={"media/brainworm-dark-xmas.flac":{file:"media/brainworm-dark-xmas-head.flac",dur:30},"media/brainworm-dark.flac":{file:"media/brainworm-dark-head.flac",dur:30}};
+window.SONG_HEADS={"media/brainworm-dark.flac":{file:"media/brainworm-dark-head.flac",dur:30},"media/brainworm-christmas.flac":{file:"media/brainworm-christmas-head.flac",dur:30}};
